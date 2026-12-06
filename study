@@ -1,0 +1,2 @@
+HEXADECIMAL TO BINARY: continue to divided by 2 until the quotient is 0, go reverse
+octal to hexadecimal. take the number and multiply each digit times 8^x, then get ur decimal answer and continues to divided by 16

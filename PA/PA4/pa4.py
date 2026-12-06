@@ -1,0 +1,121 @@
+import math
+
+""" ----------------- PROBLEM 1 ----------------- """
+
+
+def translate(S, z0):
+    """
+    translates the complex numbers of set S by z0
+    :param S: set type; a set of complex numbers
+    :param z0: complex type; a complex number
+    :return: set type; a set consisting of points in S translated by z0
+    """
+
+    return {z + z0 for z in S}
+
+
+""" ----------------- PROBLEM 2 ----------------- """
+
+
+def scale(S, k):
+    """
+    scales the complex numbers of set S by k.
+    :param S: set type; a set of complex numbers
+    :param k: float type; positive real number
+    :return: set type; a set consisting of points in S scaled by k
+    :raise: raises ValueError if k <= 0
+    """
+    if k <= 0:
+        raise ValueError("k must be a postiive real number")
+
+    return {z * k for z in S}
+
+
+""" ----------------- PROBLEM 3 ----------------- """
+
+
+def rotate(S, tau):
+    """
+    rotates the complex numbers of set S by tau radians.  
+    :param S: set type; - set of complex numbers
+    :param tau: float type; radian measure of the rotation value. 
+                If negative, the rotation is clockwise.  
+                If positive the rotation is counterclockwise. 
+                If zero, no rotation.
+    :returns: set type; a set consisting of points in S rotated by tau radians
+    """
+    rotation_factor = complex(math.cos(tau), math.sin(tau))
+    return {z * rotation_factor for z in S}
+    #return{complex(round(z.real,10), round(z.imag, 10)) for z in {z * rotation_factor for z in S}}
+
+""" ----------------- PROBLEM 4 ----------------- """
+
+
+class Vec:
+    def __init__(self, contents=[]):
+        """
+        Constructor defaults to empty vector
+        :param contents: list type; list of elements to initialize a vector object, defaults to empty list
+        """
+        self.elements = contents
+        return
+
+    def __abs__(self):
+        """
+        Overloads the built-in function abs(v)
+        :returns: float type; the Euclidean norm of vector v
+        """
+
+        return math.sqrt(sum(x**2 for x in self.elements))
+
+    def __add__(self, other):
+        """
+        overloads the + operator to support Vec + Vec
+        :raises: ValueError if vectors are not same length
+        :returns: Vec type; a Vec object that is the sum vector of this Vec and 'other' Vec
+        """
+        if len(self.elements) != len(other.elements):
+            raise ValueError("vectors must be the same length")
+
+        return Vec([x+y  for x, y in zip(self.elements, other.elements)])
+
+
+    def __sub__(self, other):
+        """
+        overloads the - operator to support Vec - Vec
+        :raises: ValueError if vectors are not same length
+        :returns: Vec type; a Vec object that is the difference vector of this Vec and 'other' Vec
+        """
+        if len(self.elements) != len(other.elements):
+            raise ValueError("vectors should the same length")
+        return Vec([x-y for x, y in zip(self.elements, other.elements)])
+
+    def __mul__(self, other):
+        """
+        Overloads the * operator to support
+          - Vec * Vec (dot product) raises ValueError if vectors are not
+            same length in the case of dot product; returns scalar
+          - Vec * float (component-wise product); returns Vec object
+          - Vec * int (component-wise product); returns Vec object
+        """
+        if type(other) == Vec:  # define dot product
+            if len(self.elements) != len(other.elements):
+                raise ValueError("vectors hsould be same length")
+            return sum (x * y for x, y in zip(self.elements, other.elements))
+
+
+        elif type(other) == float or type(other) == int:  # scalar-vector multiplication
+
+            return Vec([x * other for x in self.elements])
+
+    def __rmul__(self, other):
+        """
+        Overloads the * operation to support
+              - float * Vec; returns Vec object
+              - int * Vec; returns Vec object
+        """
+
+        return Vec([other * x for x in self.elements])
+    def __str__(self):
+        """returns string representation of this Vec object"""
+        return str(self.elements)  # does NOT need further implementation
